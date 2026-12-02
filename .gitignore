@@ -35,3 +35,6 @@ backend/src/main/resources/application-secrets.yml
 *.sln
 *.sw?
 *.log
+
+docs/portfolio-docs/example-portfolios
+docs/ST-reading
