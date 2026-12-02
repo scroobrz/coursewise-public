@@ -208,6 +208,11 @@
 						<artifactId>pitest-junit5-plugin</artifactId>
 						<version>1.2.2</version>
 					</dependency>
+					<dependency>
+        				<groupId>com.arcmutate</groupId>
+        				<artifactId>arcmutate-spring</artifactId>
+        				<version>1.1.3</version>
+     				</dependency>
 				</dependencies>
 				<configuration>
 					<targetClasses>
@@ -224,6 +229,10 @@
 						<param>com.coursewise.*.*ValidatorTest*</param>
 						<param>com.coursewise.*.*WebTest*</param>
 					</targetTests>
+					<mutators>
+						<mutator>DEFAULTS</mutator>
+						<mutator>REMOVE_VALIDATION</mutator>
+					</mutators>
 					<outputFormats>
 						<param>HTML</param>
 						<param>XML</param>
