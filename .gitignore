@@ -38,3 +38,5 @@ backend/src/main/resources/application-secrets.yml
 
 docs/portfolio-docs/example-portfolios
 docs/ST-reading
+
+arcmutate-licence.txt

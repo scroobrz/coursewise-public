@@ -38,6 +38,11 @@ jobs:
           path: backend/target/site/jacoco
           overwrite: true
 
+      - name: Write Arcmutate licence
+        run: echo "$ARCMUTATE_LICENCE" > arcmutate-licence.txt
+        env:
+          ARCMUTATE_LICENCE: ${{ secrets.ARCMUTATE_LICENCE }}
+
       - name: Mutation testing (PIT)
         run: ./mvnw test-compile org.pitest:pitest-maven:mutationCoverage -B
         working-directory: ./backend
