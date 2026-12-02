@@ -126,6 +126,12 @@ class ReviewControllerWebTest {
                     .andExpect(jsonPath("$.title").value("Course Not Found"))
                     .andExpect(jsonPath("$.status").value(404));
         }
+
+        @Test
+        void getReviews_withoutLogin_isAllowed() throws Exception {
+            mockMvc.perform(get("/api/v1/courses/INFR11159/reviews"))
+                    .andExpect(status().isOk());
+        }
     }
 
     @Nested
@@ -155,6 +161,12 @@ class ReviewControllerWebTest {
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.title").value("Course Not Found"))
                     .andExpect(jsonPath("$.status").value(404));
+        }
+
+        @Test
+        void getSummary_withoutLogin_isAllowed() throws Exception {
+            mockMvc.perform(get("/api/v1/courses/INFR11159/reviews/summary"))
+                    .andExpect(status().isOk());
         }
     }
 
@@ -192,13 +204,15 @@ class ReviewControllerWebTest {
 
         @ParameterizedTest
         @MethodSource("com.coursewise.TestParameters#invalidReviewRequests")
-        void upsertReview_invalidPayload_returnsBadRequest(ReviewRequest badRequest) throws Exception {
+        void upsertReview_withInvalidPayload_returnsBadRequest(ReviewRequest badRequest) throws Exception {
             mockMvc.perform(post("/api/v1/courses/INFR11159/reviews")
                             .with(authentication(principal)).with(csrf())
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(badRequest)))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.status").value(400));
+
+            verifyNoInteractions(reviewService);
         }
 
         @Test

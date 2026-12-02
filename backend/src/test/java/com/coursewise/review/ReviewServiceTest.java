@@ -287,7 +287,7 @@ class ReviewServiceTest {
                     .isInstanceOf(UserNotFoundException.class)
                     .hasMessageContaining(USER_ID.toString());
 
-            verify(reviewRepository, never()).save(any());
+            verifyNoInteractions(reviewRepository);
         }
     }
 

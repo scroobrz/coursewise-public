@@ -196,6 +196,16 @@ class MagicLinkServiceTest {
         }
 
         @Test
+        void validate_withInvalidToken_throwsInvalidToken() {
+            String rawToken = "unknown-token";
+            when(magicLinkRepository.findByToken(TokenHasher.hash(rawToken))).thenReturn(Optional.empty());
+
+            assertThatThrownBy(() -> magicLinkService.validateAndConsumeToken(rawToken, MagicLinkPurpose.EMAIL_VERIFICATION))
+                    .isInstanceOf(InvalidTokenException.class)
+                    .hasMessage("Invalid token");
+        }
+
+        @Test
         void validate_withExpiredToken_throwsInvalidToken() {
             String rawToken = "expired-token";
             MagicLink link = new MagicLink("s1234567@ed.ac.uk", TokenHasher.hash(rawToken), MagicLinkPurpose.EMAIL_VERIFICATION, OffsetDateTime.now().minusMinutes(5));
@@ -234,14 +244,13 @@ class MagicLinkServiceTest {
         }
         
         @Test
-        void validate_withNonExistentToken_throwsInvalidToken() {
+        void validate_tokenWithNoKnownUser_throwsInvalidToken() {
             String rawToken = "unknown-token";
             String email = "s1234567@ed.ac.uk";
             MagicLink link = new MagicLink(email, TokenHasher.hash(rawToken), MagicLinkPurpose.EMAIL_VERIFICATION, OffsetDateTime.now().plusMinutes(5));
             
             when(magicLinkRepository.findByToken(TokenHasher.hash(rawToken))).thenReturn(Optional.of(link));
             when(userRepository.findByEmail(email)).thenReturn(Optional.empty());
-
 
             assertThatThrownBy(() -> magicLinkService.validateAndConsumeToken(rawToken, MagicLinkPurpose.EMAIL_VERIFICATION))
                     .isInstanceOf(InvalidTokenException.class)

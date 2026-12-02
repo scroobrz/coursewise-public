@@ -213,15 +213,15 @@ class AuthServiceTest {
         void login_withCorrectCredentialsAndValidTrustedDevice_returnsUserInfoAndCreatesSession() {
             String email = "s1234567@ed.ac.uk";
             String password = "Password123";
+            String token = "device-token";
             User user = createVerifiedUser(email, password);
             ReflectionTestUtils.setField(user, "id", UUID.randomUUID());
-
-            TrustedDevice device = new TrustedDevice(user, TokenHasher.hash("device-token"), "Test", OffsetDateTime.now().plusDays(10));
+            TrustedDevice device = new TrustedDevice(user, TokenHasher.hash(token), "Test", OffsetDateTime.now().plusDays(10));
 
             when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));
-            when(trustedDeviceRepository.findByDeviceTokenAndUserId(TokenHasher.hash("device-token"), user.getId())).thenReturn(Optional.of(device));
+            when(trustedDeviceRepository.findByDeviceTokenAndUserId(TokenHasher.hash(token), user.getId())).thenReturn(Optional.of(device));
 
-            Optional<UserInfoResponse> result = authService.login(email, password, "device-token", request);
+            Optional<UserInfoResponse> result = authService.login(email, password, token, request);
 
             assertThat(result).isPresent();
             assertThat(result.get().email()).isEqualTo(email);
@@ -263,6 +263,24 @@ class AuthServiceTest {
             assertThatThrownBy(() -> authService.login(email, password, null, request))
                     .isInstanceOf(EmailNotVerifiedException.class);
 
+            assertNoSessionCreated();
+        }
+
+        @Test
+        void login_withUnknownTrustedDevice_sends2faAndDoesNotCreateSession() {
+            String email = "s1234567@ed.ac.uk";
+            String password = "Password123";
+            String token = "unknown-token";
+            User user = createVerifiedUser(email, password);
+            ReflectionTestUtils.setField(user, "id", UUID.randomUUID());
+
+            when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));
+            when(trustedDeviceRepository.findByDeviceTokenAndUserId(TokenHasher.hash(token), user.getId())).thenReturn(Optional.empty());
+
+            Optional<UserInfoResponse> result = authService.login(email, password, token, request);
+
+            assertThat(result).isEmpty();
+            verify(magicLinkService).send2faEmail(eq(email));
             assertNoSessionCreated();
         }
 

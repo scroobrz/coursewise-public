@@ -130,7 +130,6 @@ class ReviewIntegrationTest {
         @Test
         void getReviews_withoutLogin_isAllowed() {
             ResponseEntity<List<ReviewResponse>> response = getReviews(COURSE_CODE);
-
             assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         }
     }
@@ -177,6 +176,12 @@ class ReviewIntegrationTest {
             assertThat(summary.avgEnjoyment()).isNull();
             assertThat(summary.avgLecturer()).isNull();
             assertThat(summary.recommendPercent()).isNull();
+        }
+
+        @Test
+        void getSummary_withoutLogin_isAllowed() {
+            ResponseEntity<ReviewSummaryResponse> response = getSummary(COURSE_CODE);
+            assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         }
     }
 
@@ -237,16 +242,15 @@ class ReviewIntegrationTest {
             submitReview(session, updated, COURSE_CODE);
 
             ResponseEntity<List<ReviewResponse>> response = getReviews(COURSE_CODE);
+            List<ReviewResponse> reviews = response.getBody();
+            assertThat(reviews).hasSize(1);
+            assertThat(reviews.get(0).workloadRating()).isEqualTo(5);
+            assertThat(reviews.get(0).body()).isEqualTo("Updated body");
             
             List<Review> saved = reviewRepository.findByCourse_CodeOrderByCreatedAtDesc(COURSE_CODE);
             assertThat(saved).hasSize(1);
             assertThat(saved.get(0).getWorkloadRating()).isEqualTo(5);
             assertThat(saved.get(0).getBody()).isEqualTo("Updated body");
-
-            List<ReviewResponse> reviews = response.getBody();
-            assertThat(reviews).hasSize(1);
-            assertThat(reviews.get(0).workloadRating()).isEqualTo(5);
-            assertThat(reviews.get(0).body()).isEqualTo("Updated body");
         }
 
         @ParameterizedTest

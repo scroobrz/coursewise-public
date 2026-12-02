@@ -87,8 +87,9 @@ class AuthIntegrationTest {
         @Test
         void register_createsUserAndSendsEmailVerification() {
             String email = uniqueEmail();
-            registerUser(email, "Password123");
+            ResponseEntity<Void> response = registerUser(email, "Password123");
 
+            assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CREATED);
             assertThat(userRepository.count()).isEqualTo(1);
             User saved = userRepository.findByEmail(email).orElseThrow();
             assertThat(saved.isEmailVerified()).isFalse();
