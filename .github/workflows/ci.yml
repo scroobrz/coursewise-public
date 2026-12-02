@@ -45,6 +45,7 @@ jobs:
           mkdir -p site
           cp -r backend/target/site/jacoco site/coverage
           python3 .github/scripts/coverage_badge.py backend/target/site/jacoco/jacoco.csv site/coverage-badge.svg instruction
+          python3 .github/scripts/coverage_badge.py backend/target/site/jacoco/jacoco.csv site/method-coverage-badge.svg method
           python3 .github/scripts/coverage_badge.py backend/target/site/jacoco/jacoco.csv site/branch-coverage-badge.svg branch
           echo '<!doctype html><meta http-equiv="refresh" content="0; url=coverage/"><a href="coverage/">Coverage report</a>' > site/index.html
 

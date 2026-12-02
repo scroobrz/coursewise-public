@@ -1,6 +1,7 @@
 # Coursewise (public version for software testing portfolio)
 
 [![Coverage](https://scroobrz.github.io/coursewise-public/coverage-badge.svg)](https://scroobrz.github.io/coursewise-public/)
+[![Method coverage](https://scroobrz.github.io/coursewise-public/method-coverage-badge.svg)](https://scroobrz.github.io/coursewise-public/)
 [![Branch coverage](https://scroobrz.github.io/coursewise-public/branch-coverage-badge.svg)](https://scroobrz.github.io/coursewise-public/)
 
 This is a public repo derived from a private version of the same project containing proprietary code. Coursewise is a product I am building for my IEL entrepreneurship course, and the main private repo consists of a full-stack web application.

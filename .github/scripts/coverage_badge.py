@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Generate a shields-style SVG coverage badge from a JaCoCo jacoco.csv.
 
-Usage: coverage_badge.py <jacoco.csv> <out.svg> [instruction|branch]
+Usage: coverage_badge.py <jacoco.csv> <out.svg> [instruction|method|branch]
 """
 import csv
 import sys
 from xml.sax.saxutils import escape
 
-COUNTERS = {"instruction": "INSTRUCTION", "branch": "BRANCH"}
+COUNTERS = {"instruction": "INSTRUCTION", "method": "METHOD", "branch": "BRANCH"}
 
 
 def coverage_percent(path: str, counter: str) -> float:
@@ -54,7 +54,7 @@ def badge(label: str, value: str, colour_hex: str) -> str:
 
 def main(csv_path: str, out_path: str, metric: str) -> None:
     pct = coverage_percent(csv_path, COUNTERS[metric])
-    label = "coverage" if metric == "instruction" else "branch coverage"
+    label = "coverage" if metric == "instruction" else f"{metric} coverage"
     with open(out_path, "w") as f:
         f.write(badge(label, f"{pct:.1f}%", colour(pct)))
 
