@@ -198,6 +198,40 @@
 					</execution>
 				</executions>
 			</plugin>
+			<plugin>
+				<groupId>org.pitest</groupId>
+				<artifactId>pitest-maven</artifactId>
+				<version>1.30.0</version>
+				<dependencies>
+					<dependency>
+						<groupId>org.pitest</groupId>
+						<artifactId>pitest-junit5-plugin</artifactId>
+						<version>1.2.2</version>
+					</dependency>
+				</dependencies>
+				<configuration>
+					<targetClasses>
+						<param>com.coursewise.auth.*</param>
+						<param>com.coursewise.review.*</param>
+						<param>com.coursewise.course.*</param>
+					</targetClasses>
+					<excludedClasses>
+						<param>com.coursewise.*.dto.*</param>
+					</excludedClasses>
+					<!-- Unit + web-slice tests only; Testcontainers-backed system tests are too slow to re-run per mutant -->
+					<targetTests>
+						<param>com.coursewise.*.*ServiceTest*</param>
+						<param>com.coursewise.*.*ValidatorTest*</param>
+						<param>com.coursewise.*.*WebTest*</param>
+					</targetTests>
+					<outputFormats>
+						<param>HTML</param>
+						<param>XML</param>
+					</outputFormats>
+					<timestampedReports>false</timestampedReports>
+					<mutationThreshold>0</mutationThreshold>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 </project>

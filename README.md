@@ -1,8 +1,12 @@
 # Coursewise (public version for software testing portfolio)
 
-[![Coverage](https://scroobrz.github.io/coursewise-public/coverage-badge.svg)](https://scroobrz.github.io/coursewise-public/)
-[![Method coverage](https://scroobrz.github.io/coursewise-public/method-coverage-badge.svg)](https://scroobrz.github.io/coursewise-public/)
-[![Branch coverage](https://scroobrz.github.io/coursewise-public/branch-coverage-badge.svg)](https://scroobrz.github.io/coursewise-public/)
+[![CI](https://github.com/scroobrz/coursewise-public/actions/workflows/ci.yml/badge.svg)](https://github.com/scroobrz/coursewise-public/actions/workflows/ci.yml)
+[![Coverage](https://scroobrz.github.io/coursewise-public/coverage-badge.svg)](https://scroobrz.github.io/coursewise-public/coverage/)
+[![Method coverage](https://scroobrz.github.io/coursewise-public/method-coverage-badge.svg)](https://scroobrz.github.io/coursewise-public/coverage/)
+[![Branch coverage](https://scroobrz.github.io/coursewise-public/branch-coverage-badge.svg)](https://scroobrz.github.io/coursewise-public/coverage/)
+[![Mutation score](https://scroobrz.github.io/coursewise-public/mutation-badge.svg)](https://scroobrz.github.io/coursewise-public/mutation/)
+[![Java 21](https://img.shields.io/badge/Java-21-orange)](https://adoptium.net/)
+[![Spring Boot 4.0](https://img.shields.io/badge/Spring%20Boot-4.0-6db33f)](https://spring.io/projects/spring-boot)
 
 This is a public repo derived from a private version of the same project containing proprietary code. Coursewise is a product I am building for my IEL entrepreneurship course, and the main private repo consists of a full-stack web application.
 

@@ -1,0 +1,4 @@
+{
+  "include": [".github/scripts"],
+  "extraPaths": [".github/scripts"]
+}
