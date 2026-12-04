@@ -18,6 +18,9 @@ target/
 backend/src/main/resources/application-local.yml
 backend/src/main/resources/application-secrets.yml
 
+# ─── Python (CI scripts) ──────────────────────────────────────────────────────
+__pycache__/
+
 # ─── Environment / Secrets ────────────────────────────────────────────────────
 .env
 .env.local
