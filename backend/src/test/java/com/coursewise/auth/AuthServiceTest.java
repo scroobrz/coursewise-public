@@ -109,7 +109,8 @@ class AuthServiceTest {
             assertThat(passwordEncoder.matches(password, savedUser.getPasswordHash())).isTrue();
             assertThat(savedUser.isEmailVerified()).isFalse();
 
-            verifyNoInteractions(magicLinkService); // Injected error
+            // Verify magic link generation triggered via MagicLinkService
+            verify(magicLinkService).sendVerificationEmail(eq(email));
         }
 
         @Test
