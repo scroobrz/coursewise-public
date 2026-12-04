@@ -28,7 +28,7 @@ jobs:
 
       - name: Coverage summary
         if: always()
-        run: python3 .github/scripts/coverage_summary.py backend/target/site/jacoco/jacoco.csv >> "$GITHUB_STEP_SUMMARY"
+        run: python3 .github/scripts/reports/coverage_summary.py backend/target/site/jacoco/jacoco.csv >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload coverage report
         if: always()
@@ -49,7 +49,7 @@ jobs:
 
       - name: Mutation summary
         if: always()
-        run: python3 .github/scripts/mutation_summary.py backend/target/pit-reports/mutations.xml >> "$GITHUB_STEP_SUMMARY"
+        run: python3 .github/scripts/reports/mutation_summary.py backend/target/pit-reports/mutations.xml >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload mutation report
         if: always()
@@ -66,10 +66,11 @@ jobs:
           mkdir -p site
           cp -r backend/target/site/jacoco site/coverage
           cp -r backend/target/pit-reports site/mutation
-          python3 .github/scripts/coverage_badge.py backend/target/site/jacoco/jacoco.csv site/coverage-badge.svg instruction
-          python3 .github/scripts/coverage_badge.py backend/target/site/jacoco/jacoco.csv site/method-coverage-badge.svg method
-          python3 .github/scripts/coverage_badge.py backend/target/site/jacoco/jacoco.csv site/branch-coverage-badge.svg branch
-          python3 .github/scripts/mutation_badge.py backend/target/pit-reports/mutations.xml site/mutation-badge.svg
+          python3 .github/scripts/badges/coverage_badge.py backend/target/site/jacoco/jacoco.csv site/coverage-badge.svg instruction
+          python3 .github/scripts/badges/coverage_badge.py backend/target/site/jacoco/jacoco.csv site/method-coverage-badge.svg method
+          python3 .github/scripts/badges/coverage_badge.py backend/target/site/jacoco/jacoco.csv site/branch-coverage-badge.svg branch
+          python3 .github/scripts/badges/mutation_badge.py backend/target/pit-reports/mutations.xml site/mutation-badge.svg score
+          python3 .github/scripts/badges/mutation_badge.py backend/target/pit-reports/mutations.xml site/test-strength-badge.svg strength
           echo '<!doctype html><title>Coursewise test reports</title><h1>Coursewise test reports</h1><ul><li><a href="coverage/">JaCoCo coverage report</a></li><li><a href="mutation/">PIT mutation report</a></li></ul>' > site/index.html
 
       - name: Upload Pages artifact
