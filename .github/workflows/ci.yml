@@ -26,6 +26,23 @@ jobs:
         run: ./mvnw verify -B
         working-directory: ./backend
 
+      - name: Test results summary
+        if: always()
+        run: python3 .github/scripts/reports/test_summary.py backend/target/surefire-reports >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Generate test results report
+        if: always()
+        run: ./mvnw org.apache.maven.plugins:maven-surefire-report-plugin:3.5.5:report-only -B
+        working-directory: ./backend
+
+      - name: Upload test results report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-test-report
+          path: backend/target/reports
+          overwrite: true
+
       - name: Coverage summary
         if: always()
         run: python3 .github/scripts/reports/coverage_summary.py backend/target/site/jacoco/jacoco.csv >> "$GITHUB_STEP_SUMMARY"
@@ -64,6 +81,8 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           mkdir -p site
+          cp -r backend/target/reports site/tests
+          mv site/tests/surefire.html site/tests/index.html
           cp -r backend/target/site/jacoco site/coverage
           cp -r backend/target/pit-reports site/mutation
           python3 .github/scripts/badges/coverage_badge.py backend/target/site/jacoco/jacoco.csv site/coverage-badge.svg instruction
@@ -71,7 +90,7 @@ jobs:
           python3 .github/scripts/badges/coverage_badge.py backend/target/site/jacoco/jacoco.csv site/branch-coverage-badge.svg branch
           python3 .github/scripts/badges/mutation_badge.py backend/target/pit-reports/mutations.xml site/mutation-badge.svg score
           python3 .github/scripts/badges/mutation_badge.py backend/target/pit-reports/mutations.xml site/test-strength-badge.svg strength
-          echo '<!doctype html><title>Coursewise test reports</title><h1>Coursewise test reports</h1><ul><li><a href="coverage/">JaCoCo coverage report</a></li><li><a href="mutation/">PIT mutation report</a></li></ul>' > site/index.html
+          echo '<!doctype html><title>Coursewise test reports</title><h1>Coursewise test reports</h1><ul><li><a href="tests/">Surefire test results report</a></li><li><a href="coverage/">JaCoCo coverage report</a></li><li><a href="mutation/">PIT mutation report</a></li></ul>' > site/index.html
 
       - name: Upload Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

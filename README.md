@@ -18,6 +18,19 @@
 [![Test strength](https://scroobrz.github.io/coursewise-public/test-strength-badge.svg)](https://scroobrz.github.io/coursewise-public/mutation/)
 [![Mutation score](https://scroobrz.github.io/coursewise-public/mutation-badge.svg)](https://scroobrz.github.io/coursewise-public/mutation/)
 
+## Live Test Results Site
+
+This project has a live GitHub Pages deplyoment to showcase testing and test evaluation results. The [site]((https://scroobrz.github.io/coursewise-public)) consists of three pages:
+
+- [Surefire Test Results Report](https://scroobrz.github.io/coursewise-public/tests/)
+- [JaCoCo Coverage Report](https://scroobrz.github.io/coursewise-public/coverage/)
+- [PIT Mutation Report](https://scroobrz.github.io/coursewise-public/mutation/)
+
+All three provide detailed breakdowns of their relevant results.
+
+The CI pipeline rebuilds and redeploys the site on each successful push to `main`, so the reports reflect the most recent successful build. Click any coverage or mutation badge above to go straight to the corresponding report.
+
+
 ## About
 
 This is a public repo derived from a private version of the same project containing proprietary code. Coursewise is a product I am building for my IEL entrepreneurship course, and the main private repo consists of a full-stack web application.
