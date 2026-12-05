@@ -20,7 +20,7 @@
 
 ## Live Test Results Site
 
-This project has a live GitHub Pages deplyoment to showcase testing and test evaluation results. The [site]((https://scroobrz.github.io/coursewise-public)) consists of three pages:
+This project has a live GitHub Pages deplyoment to showcase testing and test evaluation results. The [site](https://scroobrz.github.io/coursewise-public) consists of three pages:
 
 - [Surefire Test Results Report](https://scroobrz.github.io/coursewise-public/tests/)
 - [JaCoCo Coverage Report](https://scroobrz.github.io/coursewise-public/coverage/)
