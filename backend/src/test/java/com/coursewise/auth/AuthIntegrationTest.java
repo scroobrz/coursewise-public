@@ -203,7 +203,7 @@ class AuthIntegrationTest {
 
         @Test
         void verifyEmail_withInvalidToken_returns400() {
-            assertTokenRejected(VERIFY_EMAIL_PATH, "invalid-token", TOKEN_INVALID);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_EMAIL_PATH, "invalid-token", TOKEN_INVALID);
         }
 
         @Test
@@ -213,7 +213,7 @@ class AuthIntegrationTest {
             String token = latestTokenSentTo(email);
             expireMagicLinks(email);
 
-            assertTokenRejected(VERIFY_EMAIL_PATH, token, TOKEN_EXPIRED);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_EMAIL_PATH, token, TOKEN_EXPIRED);
             assertThat(userRepository.findByEmail(email).orElseThrow().isEmailVerified()).isFalse();
         }
 
@@ -224,7 +224,7 @@ class AuthIntegrationTest {
             String token = latestTokenSentTo(email);
             assertThat(postToken(VERIFY_EMAIL_PATH, token).getStatusCode()).isEqualTo(HttpStatus.OK);
 
-            assertTokenRejected(VERIFY_EMAIL_PATH, token, TOKEN_ALREADY_USED);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_EMAIL_PATH, token, TOKEN_ALREADY_USED);
         }
 
         @Test
@@ -234,7 +234,7 @@ class AuthIntegrationTest {
             registerVerifyAndGetSession(email, password);
             String twoFactorToken = requestTwoFactorToken(email, password);
 
-            assertTokenRejected(VERIFY_EMAIL_PATH, twoFactorToken, TOKEN_INVALID);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_EMAIL_PATH, twoFactorToken, TOKEN_INVALID);
         }
 
         @Test
@@ -251,7 +251,7 @@ class AuthIntegrationTest {
             String secondToken = latestTokenSentTo(email);
             assertThat(secondToken).isNotEqualTo(firstToken);
 
-            assertTokenRejected(VERIFY_EMAIL_PATH, firstToken, TOKEN_ALREADY_USED);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_EMAIL_PATH, firstToken, TOKEN_ALREADY_USED);
             assertThat(magicLinkRepository.findAllByEmailAndUsedFalse(email)).hasSize(1);
 
             assertThat(postToken(VERIFY_EMAIL_PATH, secondToken).getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -265,7 +265,7 @@ class AuthIntegrationTest {
             String token = latestTokenSentTo(email);
             deleteAllUsers();
 
-            assertTokenRejected(VERIFY_EMAIL_PATH, token, TOKEN_NO_ACCOUNT);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_EMAIL_PATH, token, TOKEN_NO_ACCOUNT);
         }
     }
 
@@ -694,7 +694,7 @@ class AuthIntegrationTest {
 
         @Test
         void verify2fa_withInvalidToken_returns400() {
-            assertTokenRejected(VERIFY_2FA_PATH, "invalid-token", TOKEN_INVALID);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_2FA_PATH, "invalid-token", TOKEN_INVALID);
         }
 
         @Test
@@ -705,7 +705,7 @@ class AuthIntegrationTest {
             String token = requestTwoFactorToken(email, password);
             expireMagicLinks(email);
 
-            assertTokenRejected(VERIFY_2FA_PATH, token, TOKEN_EXPIRED);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_2FA_PATH, token, TOKEN_EXPIRED);
         }
 
         @Test
@@ -716,7 +716,7 @@ class AuthIntegrationTest {
             String token = requestTwoFactorToken(email, password);
             assertThat(postToken(VERIFY_2FA_PATH, token).getStatusCode()).isEqualTo(HttpStatus.OK);
 
-            assertTokenRejected(VERIFY_2FA_PATH, token, TOKEN_ALREADY_USED);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_2FA_PATH, token, TOKEN_ALREADY_USED);
         }
 
         @Test
@@ -725,7 +725,7 @@ class AuthIntegrationTest {
             registerUser(email, "Password123");
             String verificationToken = latestTokenSentTo(email);
 
-            assertTokenRejected(VERIFY_2FA_PATH, verificationToken, TOKEN_INVALID);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_2FA_PATH, verificationToken, TOKEN_INVALID);
         }
 
         @Test
@@ -737,7 +737,7 @@ class AuthIntegrationTest {
             String secondToken = requestTwoFactorToken(email, password);
             assertThat(secondToken).isNotEqualTo(firstToken);
 
-            assertTokenRejected(VERIFY_2FA_PATH, firstToken, TOKEN_ALREADY_USED);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_2FA_PATH, firstToken, TOKEN_ALREADY_USED);
             assertThat(magicLinkRepository.findAllByEmailAndUsedFalse(email)).hasSize(1);
 
             ResponseEntity<UserInfoResponse> response = postToken(VERIFY_2FA_PATH, secondToken);
@@ -753,7 +753,7 @@ class AuthIntegrationTest {
             String token = requestTwoFactorToken(email, password);
             deleteAllUsers();
 
-            assertTokenRejected(VERIFY_2FA_PATH, token, TOKEN_NO_ACCOUNT);
+            assertTokenRejectedAndNoSessionIssued(VERIFY_2FA_PATH, token, TOKEN_NO_ACCOUNT);
         }
     }
 
@@ -1039,7 +1039,7 @@ class AuthIntegrationTest {
      * Asserts the token is rejected with a 400 whose body carries the expected reason, and that no
      * session cookie is issued.
      */
-    private void assertTokenRejected(String path, String token, String expectedDetail) {
+    private void assertTokenRejectedAndNoSessionIssued(String path, String token, String expectedDetail) {
         assertThatThrownBy(() -> postToken(path, token))
                 .isInstanceOfSatisfying(HttpClientErrorException.BadRequest.class, e -> {
                     assertThat(e.getResponseBodyAsString()).contains(expectedDetail);
