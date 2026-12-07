@@ -39,7 +39,6 @@ __pycache__/
 *.sw?
 *.log
 
-docs/portfolio-docs/example-portfolios
 docs/ST-reading
 
 arcmutate-licence.txt
